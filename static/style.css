@@ -1,0 +1,192 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f4f7;
+    color: #222;
+    margin: 0;
+}
+
+header {
+    background-color: #1f3b57;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+main {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+.date {
+    color: #666;
+    margin-top: 0;
+}
+
+.card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+/* weather */
+
+.temp {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.advice {
+    background-color: #e8f1fb;
+    border-left: 5px solid #2a6fb5;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.unavailable {
+    color: #999;
+    font-style: italic;
+}
+
+/* trains */
+
+.train-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.train-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.train-list li:last-child {
+    border-bottom: none;
+}
+
+.bullet {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: bold;
+    color: white;
+    margin-right: 10px;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.good-service { color: #1e8a3e; }
+.delays { color: #c62828; }
+.planned-work { color: #d97a00; }
+
+.message {
+    font-size: 14px;
+    color: #555;
+    margin: 6px 0 0 42px;
+}
+
+/* official mta line colors */
+.line-1, .line-2, .line-3 { background-color: #EE352E; }
+.line-4, .line-5, .line-6 { background-color: #00933C; }
+.line-7 { background-color: #B933AD; }
+.line-A, .line-C, .line-E { background-color: #0039A6; }
+.line-B, .line-D, .line-F, .line-M { background-color: #FF6319; }
+.line-G { background-color: #6CBE45; }
+.line-J, .line-Z { background-color: #996633; }
+.line-L { background-color: #A7A9AC; }
+.line-N, .line-Q, .line-R, .line-W { background-color: #FCCC0A; color: black; }
+
+/* form */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 5px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.train-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.train-option {
+    display: flex;
+    align-items: center;
+    font-weight: normal;
+    margin: 0;
+    cursor: pointer;
+}
+
+.train-option input {
+    margin-right: 3px;
+}
+
+.train-option .bullet {
+    margin-right: 8px;
+}
+
+button {
+    margin-top: 20px;
+    background-color: #1f3b57;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2d5480;
+}
+
+.cancel {
+    margin-left: 15px;
+    color: #666;
+}
+
+.errors {
+    background-color: #fdecea;
+    color: #b71c1c;
+    border-radius: 5px;
+    padding: 10px 30px;
+}

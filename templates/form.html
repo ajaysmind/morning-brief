@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if page == "setup" %}
+    <h1>Set up your Morning Brief</h1>
+    <p>Fill this out once and the site will remember you.</p>
+{% else %}
+    <h1>Settings</h1>
+    <p>Change your info below.</p>
+{% endif %}
+
+{% if errors %}
+<ul class="errors">
+    {% for error in errors %}
+    <li>{{ error }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<form method="POST" class="card">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" value="{{ name }}">
+
+    <label for="zip">ZIP code</label>
+    <input type="text" id="zip" name="zip" value="{{ zip_code }}" maxlength="5">
+
+    <label>Your trains</label>
+    <div class="train-picker">
+        {% for train in all_trains %}
+        <label class="train-option">
+            <input type="checkbox" name="trains" value="{{ train }}" {% if train in trains %}checked{% endif %}>
+            <span class="bullet line-{{ train }}">{{ train }}</span>
+        </label>
+        {% endfor %}
+    </div>
+
+    <button type="submit">{% if page == "setup" %}Show my brief{% else %}Save{% endif %}</button>
+    {% if page == "settings" %}
+        <a href="/" class="cancel">Cancel</a>
+    {% endif %}
+</form>
+{% endblock %}

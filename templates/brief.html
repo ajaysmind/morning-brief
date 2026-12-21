@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ greeting }}, {{ user.name }}!</h1>
+<p class="date">{{ today }}</p>
+
+<section class="card">
+    <h2>Weather{% if location %} in {{ location.city }}, {{ location.state }}{% endif %}</h2>
+    {% if forecast %}
+        <p class="temp">{{ forecast.temp }}°F</p>
+        <p>High {{ forecast.high }}°F &nbsp;|&nbsp; Low {{ forecast.low }}°F &nbsp;|&nbsp; {{ forecast.rain_chance }}% chance of rain</p>
+        <p class="advice">{{ advice }}</p>
+    {% else %}
+        <p class="unavailable">Weather is unavailable right now.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Your Trains</h2>
+    {% if trains %}
+        <ul class="train-list">
+        {% for t in trains %}
+            <li>
+                <span class="bullet line-{{ t.train }}">{{ t.train }}</span>
+                <span class="status {{ t.status | lower | replace(' ', '-') }}">{{ t.status }}</span>
+                {% if t.message %}
+                    <p class="message">{{ t.message }}</p>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="unavailable">Train status is unavailable right now.</p>
+    {% endif %}
+</section>
+{% endblock %}
